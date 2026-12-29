@@ -1,566 +1,208 @@
-\# VertexLearn AI
 
-
-
-An AI-powered Learning Management System (LMS) built with React, Node.js, PostgreSQL, FastAPI, and Docker.
-
-
-
-\## 🚀 Overview
-
-
-
-VertexLearn AI is a full-stack Learning Management System designed to provide students with an interactive learning experience.
-
-
-
-The platform includes course enrollment, video lectures, progress tracking, notes, bookmarks, assignments, quizzes, certificates, discussion features, notifications, and an AI-powered tutor.
-
-
-
-\## ✨ Features
-
-
-
-\### 🎓 Student Learning
-
-
-
-\* Student dashboard
-
-\* Course enrollment
-
-\* Video lectures
-
-\* Learning progress tracking
-
-\* Notes and bookmarks
-
-\* Assignment submission
-
-\* Quizzes and auto-grading
-
-\* Certificate generation
-
-
-
-\### 🤖 AI-Powered Learning
-
-
-
-\* AI Tutor
-
-\* Course-material-based question answering
-
-\* Retrieval-Augmented Generation (RAG)
-
-\* Lecture content retrieval
-
-\* AI-generated learning assistance
-
-\* Personalized learning support
-
-
-
-\### 👨‍🏫 Platform Management
-
-
-
-\* Instructor dashboard
-
-\* Admin panel
-
-\* Course and learning management
-
-\* Discussion forum
-
-\* Announcements
-
-\* Notifications
-
-\* Content moderation and reporting
-
-
-
-\### 🔐 Security
-
-
-
-\* JWT-based authentication
-
-\* Password hashing with bcrypt
-
-\* Role-based access control
-
-\* API rate limiting
-
-\* Security headers
-
-\* Environment-based configuration
-
-\* Secrets excluded through `.gitignore`
-
-
-
-\## 🛠️ Tech Stack
-
-
-
-\### Frontend
-
-
-
-\* React
-
-\* TypeScript
-
-\* Vite
-
-\* HTML
-
-\* CSS
-
-
-
-\### Backend
-
-
-
-\* Node.js
-
-\* Express
-
-\* TypeScript
-
-\* PostgreSQL
-
-\* JWT
-
-\* bcrypt
-
-\* Multer
-
-\* Nodemailer
-
-
-
-\### AI Service
-
-
-
-\* Python
-
-\* FastAPI
-
-\* OpenAI API
-
-\* RAG pipeline
-
-\* pgvector
-
-\* PostgreSQL
-
-
-
-\### Infrastructure
-
-
-
-\* Docker
-
-\* Docker Compose
-
-\* Nginx
-
-\* Redis
-
-\* PostgreSQL
-
-
-
-\## 🏗️ Architecture
-
-
+### Student Learning
+- Student dashboard
+- Course enrollment
+- Video lectures
+- Learning progress tracking
+- Personal notes and bookmarks
+- Assignment submission
+- Quizzes and grading
+- Certificate management
+
+### AI-Powered Learning
+- AI-assisted learning support
+- Retrieval-Augmented Generation (RAG)
+- Lecture content retrieval
+- Course-based question answering
+
+### Platform Management
+- Instructor dashboard
+- Administrative management
+- Course and learning management
+- Discussion forums
+- Announcements and notifications
+
+### Security
+- JWT authentication
+- Password hashing with bcrypt
+- Role-based access control
+- API rate limiting
+- Environment-based configuration
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express, TypeScript |
+| Database | PostgreSQL |
+| AI Service | Python, FastAPI |
+| AI Integration | OpenAI API, RAG |
+| Authentication | JWT, bcrypt |
+| Infrastructure | Docker, Docker Compose |
+
+## System Architecture
 
 ```text
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │      Frontend       │
-
-&#x20;                   │   React + Vite      │
-
-&#x20;                   │      Port 5173      │
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                   ┌──────────▼──────────┐
-
-&#x20;                   │       Backend       │
-
-&#x20;                   │ Node.js + Express    │
-
-&#x20;                   │      Port 5000      │
-
-&#x20;                   └───────┬───────┬─────┘
-
-&#x20;                           │       │
-
-&#x20;                ┌──────────▼──┐ ┌─▼──────────────┐
-
-&#x20;                │ PostgreSQL  │ │  AI Service    │
-
-&#x20;                │ + pgvector  │ │ FastAPI :8000  │
-
-&#x20;                └─────────────┘ └───────┬────────┘
-
-&#x20;                                        │
-
-&#x20;                                 ┌──────▼──────┐
-
-&#x20;                                 │ OpenAI API  │
-
-&#x20;                                 └─────────────┘
-
+                React + Vite
+                 Frontend
+                 Port 5173
+                     |
+                     v
+              Node.js + Express
+                 Backend
+                 Port 5000
+                 /       \
+                v         v
+          PostgreSQL   FastAPI
+           Database    AI Service
+           Port 5432   Port 8000
+                           |
+                           v
+                       OpenAI API
 ```
 
+## Project Structure
 
+```text
+VertexLearn-AI/
+├── frontend/
+│   ├── src/
+│   └── public/
+│
+├── backend/
+│   ├── src/
+│   │   └── routes/
+│   └── database/
+│
+├── ai-service/
+│   ├── app/
+│   │   └── rag/
+│   ├── main.py
+│   └── requirements.txt
+│
+├── docker-compose.yml
+├── .gitignore
+└── README.md
+```
 
-\## 🐳 Running with Docker
+## Local Installation
 
+### Prerequisites
 
+- Node.js and npm
+- Python 3.11+
+- PostgreSQL
+- Git
 
-Make sure Docker Desktop is running.
-
-
-
-From the project root:
-
-
+### 1. Clone the repository
 
 ```bash
-
-docker compose build
-
-docker compose up -d
-
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd VertexLearn-AI
 ```
 
+### 2. Configure PostgreSQL
 
+Create a PostgreSQL database and a dedicated database user.
 
-Check running containers:
+Configure the database connection in the backend and AI service environment files.
 
+### 3. Configure environment variables
 
-
-```bash
-
-docker compose ps
-
-```
-
-
-
-\### Services
-
-
-
-| Service    | Port |
-
-| ---------- | ---: |
-
-| Frontend   | 5173 |
-
-| Backend    | 5000 |
-
-| AI Service | 8000 |
-
-| PostgreSQL | 5432 |
-
-| Redis      | 6379 |
-
-
-
-\### Application URLs
-
-
-
-Frontend:
-
-
-
-```text
-
-http://localhost:5173
-
-```
-
-
-
-Backend:
-
-
-
-```text
-
-http://localhost:5000
-
-```
-
-
-
-AI Service:
-
-
-
-```text
-
-http://localhost:8000
-
-```
-
-
-
-Backend health check:
-
-
-
-```text
-
-http://localhost:5000/
-
-```
-
-
-
-AI service health check:
-
-
-
-```text
-
-http://localhost:8000/health
-
-```
-
-
-
-\## ⚙️ Environment Variables
-
-
-
-Create environment files for services that require secrets.
-
-
-
-Example:
-
-
+Create the required `.env` files using the following example:
 
 ```env
-
-DB\_HOST=localhost
-
-DB\_PORT=5432
-
-DB\_NAME=vertexlearn
-
-DB\_USER=vertexlearn
-
-DB\_PASSWORD=your\_password
-
-OPENAI\_API\_KEY=your\_api\_key
-
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=vertexlearn
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
 ```
 
+For AI features requiring OpenAI, configure:
 
-
-\*\*Never commit real API keys, passwords, or other secrets to GitHub.\*\*
-
-
-
-\## 🤖 AI Tutor
-
-
-
-The AI Tutor uses course and lecture information to retrieve relevant learning content before generating an answer.
-
-
-
-The RAG pipeline includes:
-
-
-
-```text
-
-Lecture Content
-
-&#x20;     ↓
-
-Chunking
-
-&#x20;     ↓
-
-Embeddings
-
-&#x20;     ↓
-
-Vector Storage
-
-&#x20;     ↓
-
-Similarity Retrieval
-
-&#x20;     ↓
-
-Relevant Course Context
-
-&#x20;     ↓
-
-AI Response
-
+```env
+OPENAI_API_KEY=your_openai_api_key
 ```
 
+Never commit real credentials or API keys.
 
+### 4. Start the Backend
 
-The project uses PostgreSQL with pgvector for vector-based course content retrieval.
-
-
-
-\## 🔒 API Rate Limiting
-
-
-
-The backend includes lightweight in-memory rate limiting for local/demo deployment.
-
-
-
-\* General API: 100 requests per IP per minute
-
-\* Authentication endpoints: 10 requests per IP per 15 minutes
-
-\* Excess requests receive HTTP 429 responses
-
-
-
-\## 📁 Project Structure
-
-
-
-```text
-
-VertexLearn-AI/
-
-│
-
-├── frontend/
-
-│   ├── src/
-
-│   ├── public/
-
-│   └── Dockerfile
-
-│
-
-├── backend/
-
-│   ├── src/
-
-│   ├── database/
-
-│   └── Dockerfile
-
-│
-
-├── ai-service/
-
-│   ├── app/
-
-│   │   └── rag/
-
-│   ├── main.py
-
-│   ├── requirements.txt
-
-│   └── Dockerfile
-
-│
-
-├── docker-compose.yml
-
-├── certificate.pdf
-
-├── .gitignore
-
-└── README.md
-
+```bash
+cd backend
+npm install
+npx tsx src/index.ts
 ```
 
+Backend URL: `http://localhost:5000`
+
+### 5. Start the AI Service
+
+```bash
+cd ai-service
+python -m venv .venv
+```
+
+Activate the virtual environment and install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start FastAPI:
+
+```bash
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+AI Service URL: `http://127.0.0.1:8000`
+
+API documentation: `http://127.0.0.1:8000/docs`
+
+### 6. Start the Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL: `http://localhost:5173`
+
+## Service Health Checks
+
+| Service | Endpoint |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000/ |
+| Backend test | http://localhost:5000/test |
+| AI Service | http://127.0.0.1:8000/ |
+| AI Health | http://127.0.0.1:8000/health |
+
+## Current Development Status
+
+The following components have been successfully started and locally checked:
+
+- PostgreSQL database connection
+- Node.js backend
+- FastAPI AI service
+- React/Vite frontend
+- Backend HTTP test endpoint
+- Courses API endpoint
+- AI service health endpoint
+
+Further integration testing and validation of the complete application are ongoing.
+
+## Security
+
+- Keep environment files private.
+- Never publish passwords or API keys.
+- Use environment variables for sensitive configuration.
+- Review `.gitignore` before pushing changes to GitHub.
 
 
-\## 🧪 Current Status
+## Project Objective
 
-
-
-\* Frontend running successfully in Docker
-
-\* Backend running successfully in Docker
-
-\* PostgreSQL connection verified
-
-\* AI service health endpoint verified
-
-\* Authentication and dashboard flow tested
-
-\* Course enrollment tested
-
-\* AI Tutor course-context retrieval tested
-
-\* API rate limiting tested
-
-\* Security headers configured
-
-\* Project pushed to GitHub
-
-
-
-\## ⚠️ AI Provider Configuration
-
-
-
-The AI Tutor retrieval pipeline is functional. Full LLM-generated responses require a valid, funded OpenAI API configuration.
-
-
-
-Do not expose the API key in source code or GitHub.
-
-
-
-\## 👩‍💻 Author
-
-
-
-\*\*Deepika Pervala\*\*
-
-
-
-GitHub:
-
-https://github.com/deepikapervala
-
-
-
-\## 📌 Project
-
-
-
-\*\*VertexLearn AI — AI-Powered Learning Management System\*\*
-
-
-
-Built as a full-stack project combining web development, backend engineering, databases, Docker, and AI/RAG technologies.
-
-
-
+VertexLearn AI explores the integration of full-stack software engineering, database management, and artificial intelligence to build a more interactive and personalized digital learning environment.
